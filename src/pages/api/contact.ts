@@ -14,7 +14,7 @@ import { CLUB } from '../../data/site.mjs';
  */
 export const prerender = false;
 
-const INLET = 'https://inlett.vercel.app';
+const INLET = 'https://eam-inlet.vercel.app';
 const SUCCESS = '/merci/';
 const failure = (reason: string) => `/contact/?erreur=${reason}#formulaire`;
 
