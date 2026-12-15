@@ -4,10 +4,10 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.boxingcenter-blagnac.fr" }], "destination": "https://boxingcenter-blagnac.fr/:path*", "permanent": true },
-    { "source": "/offre-noel", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxingcenter-blagnac.fr&utm_medium=redirect&utm_campaign=noel-2026", "permanent": false },
-    { "source": "/offre-noel/", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxingcenter-blagnac.fr&utm_medium=redirect&utm_campaign=noel-2026", "permanent": false },
-    { "source": "/noel", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxingcenter-blagnac.fr&utm_medium=redirect&utm_campaign=noel-2026", "permanent": false },
-    { "source": "/noel/", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxingcenter-blagnac.fr&utm_medium=redirect&utm_campaign=noel-2026", "permanent": false }
+    { "source": "/offre-noel", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxingcenter-blagnac.fr&utm_medium=redirect&utm_campaign=noel-2026", "statusCode": 302 },
+    { "source": "/offre-noel/", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxingcenter-blagnac.fr&utm_medium=redirect&utm_campaign=noel-2026", "statusCode": 302 },
+    { "source": "/noel", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxingcenter-blagnac.fr&utm_medium=redirect&utm_campaign=noel-2026", "statusCode": 302 },
+    { "source": "/noel/", "destination": "https://boutique.boxingcenter.fr/offre-noel?utm_source=boxingcenter-blagnac.fr&utm_medium=redirect&utm_campaign=noel-2026", "statusCode": 302 }
   ],
   "headers": [
     {
