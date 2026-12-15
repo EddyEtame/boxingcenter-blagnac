@@ -7,6 +7,9 @@ import '@fontsource-variable/manrope';
 import Arrow from '../components/Arrow.astro';
 import Brand from '../components/Brand.astro';
 import ClubPrompt from '../components/ClubPrompt.astro';
+import NoelTete from '../components/NoelTete.astro';
+import NoelBandeau from '../components/NoelBandeau.astro';
+import { noelActif, lienNoel } from '../data/noel.mjs';
 import { SITE, CLUB, disciplines } from '../data/site.mjs';
 import { canonicalOf, socialFor, developer, sourceNames } from '../data/seo.mjs';
 import { lastModified } from '../lib/revisions.mjs';
@@ -17,6 +20,7 @@ const { url: social, alt: socialAlt } = socialFor(page);
 const modified = lastModified(page.slug);
 const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const destination = CLUB.entityId;
+const noel = noelActif();
 // Un aperçu Vercel (*.vercel.app) ne doit jamais concurrencer le domaine réel : noindex figé au build.
 const robots = noindex ? 'noindex, follow' : blockRobots ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 // La navigation reste sur ce site (décision d'Eddy, 4 octobre 2026) ; seul l'essai est externe.
@@ -48,10 +52,12 @@ const schema = [
     <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={page.title} /><meta name="twitter:description" content={page.description} /><meta name="twitter:image" content={social} /><meta name="twitter:image:alt" content={socialAlt} />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '<')} />}
     <script is:inline>try{if(localStorage.getItem('bc-theme')==='blagnac'){document.documentElement.dataset.theme='blagnac';document.querySelector('meta[name="theme-color"]').content='#192724'}}catch(e){}</script>
+    <NoelTete />
   </head>
   <body>
     <Link class="skip-link" href="#contenu">Aller au contenu</Link>
-    <header class="site-header"><Brand /><nav class="desktop-nav" aria-label="Navigation principale">{nav.map(item => <Link href={item.href} aria-current={item.slug && page.slug === item.slug ? 'page' : undefined}>{item.label}</Link>)}</nav><Link class="header-cta" href={CLUB.trial}><span>Réserver mon essai<small>{CLUB.trialPrice} · TOULOUSE MINIMES</small></span><Arrow diagonal /></Link><Link class="mobile-club-cta" href={CLUB.trial} aria-label={`Réserver mon essai à ${CLUB.trialPrice} — site officiel du club, nouvel onglet`}><span>Mon essai<small>{CLUB.trialPrice} · MINIMES</small></span><Arrow diagonal /></Link><details class="mobile-menu"><summary aria-controls="mobile-navigation">Menu <span aria-hidden="true">+</span></summary><nav id="mobile-navigation" aria-label="Navigation mobile"><Link href="/" aria-current={!page.slug ? 'page' : undefined}>Accueil</Link>{nav.map(item => <Link href={item.href} aria-current={item.slug && page.slug === item.slug ? 'page' : undefined}>{item.label}</Link>)}<Link class="menu-trial" href={CLUB.trial}>Réserver mon essai · {CLUB.trialPrice} <Arrow diagonal /><small>AU CLUB DE TOULOUSE MINIMES</small></Link></nav></details></header>
+    <NoelBandeau />
+    <header class="site-header"><Brand /><nav class="desktop-nav" aria-label="Navigation principale">{nav.map(item => <Link href={item.href} aria-current={item.slug && page.slug === item.slug ? 'page' : undefined}>{item.label}</Link>)}{noel && <Link class="bb-nav-noel bb-noel" href={lienNoel('nav', 'barre')}><span aria-hidden="true">★</span> Noël</Link>}</nav><Link class="header-cta" href={CLUB.trial}><span>Réserver mon essai<small>{CLUB.trialPrice} · TOULOUSE MINIMES</small></span><Arrow diagonal /></Link><Link class="mobile-club-cta" href={CLUB.trial} aria-label={`Réserver mon essai à ${CLUB.trialPrice} — site officiel du club, nouvel onglet`}><span>Mon essai<small>{CLUB.trialPrice} · MINIMES</small></span><Arrow diagonal /></Link><details class="mobile-menu"><summary aria-controls="mobile-navigation">Menu <span aria-hidden="true">+</span></summary><nav id="mobile-navigation" aria-label="Navigation mobile"><Link href="/" aria-current={!page.slug ? 'page' : undefined}>Accueil</Link>{nav.map(item => <Link href={item.href} aria-current={item.slug && page.slug === item.slug ? 'page' : undefined}>{item.label}</Link>)}{noel && <Link class="bb-menu-noel bb-noel" href={lienNoel('nav', 'menu')}>Offres de Noël <small>6 MOIS · 149 €</small></Link>}<Link class="menu-trial" href={CLUB.trial}>Réserver mon essai · {CLUB.trialPrice} <Arrow diagonal /><small>AU CLUB DE TOULOUSE MINIMES</small></Link></nav></details></header>
     <div class="menu-backdrop" aria-hidden="true"></div>
     <main id="contenu"><slot /></main>
     <footer class="site-footer"><div class="footer-top"><p class="eyebrow">TA PROCHAINE SÉANCE COMMENCE ICI.</p><Link href={CLUB.trial} class="footer-invitation">ON SE<br /><em>RETROUVE ?</em><Arrow diagonal /></Link><div class="footer-location"><span class="route-dot"></span><p>TOI, À BLAGNAC.<br />LE CLUB, À TOULOUSE MINIMES.</p><p>{CLUB.address}<br /><Link href="/contact/">Préparer ta venue →</Link></p></div></div><div class="footer-grid"><div><Brand footer /><p>La boxe proche de Blagnac.<br />Ton entraînement aux Minimes.</p></div><nav aria-label="Pratiques en pied de page">{disciplines.map(d => <Link href={`/${d.slug}/`}>{d.name} près de Blagnac</Link>)}</nav><nav aria-label="Informations pratiques"><Link href="/club-boxe-blagnac/">Le club & ta première visite</Link><Link href="/plannings/">Plannings</Link><Link href="/tarifs/">Tarifs</Link><Link href="/contact/">Contact & accès</Link><Link href="/mentions-legales/">Mentions légales</Link><Link href="/confidentialite/">Confidentialité</Link></nav></div><div class="footer-bottom"><span>BOXING CENTER · DEPUIS BLAGNAC</span><Link href={CLUB.url}>Le site de Toulouse Minimes <Arrow diagonal /></Link><div class="theme-switch" role="group" aria-label="Palette de couleurs"><span>COULEURS</span><button type="button" data-theme-choice="minimes" aria-pressed="true">Minimes</button><button type="button" data-theme-choice="blagnac" aria-pressed="false">Blagnac</button></div></div></footer>

@@ -1,0 +1,19 @@
+---
+/* Le bandeau : une ligne, en haut de chaque page, refermable pour 24 h.
+   Rendu au build (aucun décalage au chargement) ; le script de tête le
+   masque avant le premier rendu s'il a été fermé, ou si l'offre est finie. */
+import { noelActif, lienNoel } from '../data/noel.mjs';
+const actif = noelActif();
+---
+{actif && (
+  <div class="bb-bandeau bb-noel" role="region" aria-label="Offres de Noël">
+    <a class="bb-bandeau__lien" href={lienNoel('bandeau')} target="_blank" rel="noopener noreferrer">
+      <span class="bb-bandeau__etoile" aria-hidden="true">★</span>
+      <span class="bb-bandeau__long">Noël, départ de Blagnac : <b>6 mois 149 €</b> <s>250 €</s> · <b>3 mois 99 €</b> <s>150 €</s> · badge et inscription compris</span>
+      <span class="bb-bandeau__court">Noël : <b>6 mois à 149 €</b> au lieu de 250 €</span>
+      <span class="bb-bandeau__j" data-noel-jours>jusqu’au 31/12</span>
+      <span class="bb-bandeau__go" aria-hidden="true">→</span>
+    </a>
+    <button class="bb-bandeau__x" type="button" aria-label="Fermer le bandeau des offres de Noël">×</button>
+  </div>
+)}

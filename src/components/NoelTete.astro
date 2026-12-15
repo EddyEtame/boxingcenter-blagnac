@@ -1,0 +1,37 @@
+---
+/* Tête de Noël : posée dans <head> de chaque page tant que l'offre court.
+   Le script s'exécute avant le premier rendu : rien ne saute (bandeau fermé,
+   offre finie), et la date ne vit qu'à un endroit (src/data/noel.mjs). */
+import { NOEL_FIN, noelActif } from '../data/noel.mjs';
+import '../styles/noel.css';
+const actif = noelActif();
+---
+{actif && <>
+  <script is:inline define:vars={{ FIN: NOEL_FIN }}>
+    (function () {
+      var d = document.documentElement, f = Date.parse(FIN);
+      if (Date.now() >= f) { d.setAttribute('data-noel-fini', ''); return; }
+      d.setAttribute('data-noel', '');
+      try { var t = +localStorage.getItem('bb-noel-bandeau'); if (t && Date.now() - t < 864e5) d.setAttribute('data-noel-clos', ''); } catch (e) {}
+      document.addEventListener('click', function (e) {
+        if (!(e.target.closest && e.target.closest('.bb-bandeau__x'))) return;
+        d.setAttribute('data-noel-clos', '');
+        try { localStorage.setItem('bb-noel-bandeau', String(Date.now())); } catch (e) {}
+      });
+      /* les jours au calendrier de Paris, et le statut du vol comme au hall des départs */
+      var paris = function (x) { var p = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(x).split('/'); return Date.UTC(+p[2], +p[1] - 1, +p[0]); };
+      document.addEventListener('DOMContentLoaded', function () {
+        var n = Math.round((paris(new Date(f)) - paris(new Date())) / 864e5);
+        var court = n <= 0 ? 'DERNIER JOUR' : 'J-' + n;
+        var statut = n <= 0 ? 'DERNIER APPEL' : n === 1 ? 'EMBARQUEMENT' : 'À L’HEURE';
+        [].forEach.call(document.querySelectorAll('[data-noel-jours]'), function (el) { el.textContent = court; });
+        [].forEach.call(document.querySelectorAll('[data-noel-statut]'), function (el) {
+          el.textContent = statut; el.setAttribute('data-flap', statut);
+          if (n <= 1) el.classList.add('is-appel');
+        });
+      });
+      window.NOEL_SAISON = { fin: FIN, ciel: false };
+    })();
+  </script>
+  <script is:inline src="/noel/noel-saison.js" defer></script>
+</>}

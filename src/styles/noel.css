@@ -1,0 +1,97 @@
+/* =====================================================================
+   NOËL 2026 · BLAGNAC — hors des couches du site : ces règles passent
+   devant, et tout disparaît d'un coup (data-noel-fini) après le 31/12.
+   L'or des offres (#f2b24a) sur l'encre marine du réseau ; le tableau
+   des départs reste marine quel que soit le thème choisi.
+   ===================================================================== */
+html[data-noel-fini] .bb-noel, html[data-noel-clos] .bb-bandeau { display: none !important; }
+.bb-noel .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ----------------------------- le bandeau ----------------------------- */
+.bb-bandeau { display: flex; align-items: center; min-height: 40px; background: #0a1020; color: #f4f1ea; font: 600 12.5px/1.3 var(--body); }
+.bb-bandeau__lien { flex: 1; display: flex; align-items: center; justify-content: center; gap: .55em; padding: 8px 10px 8px 54px; text-align: center; }
+.bb-bandeau__lien b { color: #f2b24a; font-weight: 800; }
+.bb-bandeau__lien s { opacity: .6; }
+.bb-bandeau__etoile, .bb-bandeau__go { color: #f2b24a; }
+.bb-bandeau__go { transition: transform .25s; }
+.bb-bandeau__lien:hover .bb-bandeau__go { transform: translateX(3px); }
+.bb-bandeau__j { font: 800 11px/1 var(--display); letter-spacing: .12em; color: #0a1020; background: #f2b24a; padding: 4px 6px 3px; border-radius: 3px; white-space: nowrap; }
+.bb-bandeau__court { display: none; }
+.bb-bandeau__x { flex: 0 0 44px; width: 44px; height: 44px; background: none; border: 0; color: #f4f1ea; font-size: 22px; line-height: 1; opacity: .75; }
+.bb-bandeau__x:hover { opacity: 1; }
+@media (max-width: 760px) {
+  .bb-bandeau__long { display: none; }
+  .bb-bandeau__court { display: inline; }
+  .bb-bandeau__lien { justify-content: flex-start; padding-left: 14px; text-align: left; }
+}
+
+/* ------------------------- la barre et le menu ------------------------- */
+.desktop-nav .bb-nav-noel { color: var(--accent-text); font-weight: 800; }
+.desktop-nav .bb-nav-noel span { color: #f2b24a; }
+.bb-menu-noel { display: flex !important; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--accent-text); }
+.bb-menu-noel small { font: 800 11px/1 var(--display); letter-spacing: .1em; color: #0a1020; background: #f2b24a; padding: 4px 6px 3px; border-radius: 3px; }
+
+/* ------------------ le point de BLAGNAC. devient une boule ------------------
+   Le site signe tout d'un point d'or (route, statut, titre) : à Noël, le
+   point final du titre pend à son fil et se balance. */
+html[data-noel] .title-point { position: relative; display: inline-block; width: .2em; color: transparent;
+  transform-origin: 50% calc(100% - .84em); animation: bbBoule 3.8s ease-in-out infinite; }
+html[data-noel] .title-point::before { content: ""; position: absolute; left: 0; bottom: .06em; width: .19em; height: .19em; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff3cf 0 7%, #f6c35e 22%, #e09a1f 58%, #9a5d00 100%);
+  box-shadow: 0 .02em .05em rgba(10, 16, 32, .35); }
+html[data-noel] .title-point::after { content: ""; position: absolute; left: .07em; bottom: .235em; width: .05em; height: .6em;
+  background: linear-gradient(to top, #b8811f 0 .045em, transparent .045em) bottom / 100% 100% no-repeat,
+              linear-gradient(var(--ink), var(--ink)) center top / 2px calc(100% - .045em) no-repeat; }
+@keyframes bbBoule { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
+
+/* ------------------------- le tableau des départs ------------------------- */
+.bb-departs { position: relative; pointer-events: auto; max-width: 560px; margin: 24px 0 8px; padding: 16px 18px 18px;
+  background: #0a1020; color: #f4f1ea; border-radius: 8px; box-shadow: 0 22px 44px -22px rgba(10, 16, 32, .6); }
+.bb-departs__tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 11px; border-bottom: 1px solid rgba(244, 241, 234, .14); }
+.bb-departs__titre { margin: 0; font: 800 15px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: #f4f1ea; }
+.bb-departs__titre span { color: #f2b24a; margin-right: .35em; }
+.bb-departs__chrono { display: flex; align-items: center; gap: 2px; margin: 0; font: 700 13px/1 var(--display); letter-spacing: .06em; white-space: nowrap; }
+.bb-departs__fin { margin-right: 6px; font: 700 10px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.bb-departs__chrono b { min-width: 1.7em; padding: 4px 3px 3px; text-align: center; color: #f2b24a; background: #151d33; border-radius: 2px; font-variant-numeric: tabular-nums; }
+.bb-departs__chrono small, .bb-departs__chrono i { margin: 0 2px; font-style: normal; opacity: .6; }
+.bb-departs__cols, .bb-departs__ligne { display: grid; grid-template-columns: 66px 1fr 64px 124px 108px; gap: 10px; align-items: center; }
+.bb-departs__cols { padding: 10px 0 5px; font: 700 9.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(244, 241, 234, .55); }
+.bb-departs__lignes { margin: 0; padding: 0; list-style: none; }
+.bb-departs__ligne { padding: 7px 0; border-bottom: 1px dashed rgba(244, 241, 234, .12); }
+.bb-flap { position: relative; display: inline-block; padding: 5px 5px 4px; border-radius: 3px; white-space: nowrap;
+  font: 700 15px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: #f4f1ea;
+  background: linear-gradient(#1a2440 0 49%, #0f1729 51% 100%); font-variant-numeric: tabular-nums; }
+.bb-flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .6); }
+.bb-flap.is-tourne { color: #b9b4a8; }
+.bb-flap--or { font-size: 19px; color: #f2b24a; }
+.bb-departs__prix s { margin-left: 7px; font: 600 11px/1 var(--body); opacity: .55; }
+.bb-departs__statut .bb-flap { color: #9be3b4; }
+.bb-departs__statut .bb-flap.is-appel { color: #f2b24a; animation: bbAppel 1.2s steps(1, end) infinite; }
+@keyframes bbAppel { 50% { opacity: .35; } }
+.bb-departs__inclus { margin: 12px 0 14px; font-size: 12px; line-height: 1.55; color: rgba(244, 241, 234, .82); }
+.bb-departs__go { width: 100%; min-height: 52px; gap: 16px; }
+@media (max-width: 700px) {
+  .bb-departs { margin-top: 18px; padding: 13px 13px 14px; }
+  .bb-departs__cols, .bb-departs__dest { display: none; }
+  .bb-departs__ligne { grid-template-columns: 58px 54px 1fr auto; gap: 8px; padding: 6px 0; }
+  .bb-flap { font-size: 13px; padding: 4px 4px 3px; }
+  .bb-flap--or { font-size: 17px; }
+  .bb-departs__titre { font-size: 13px; }
+  .bb-departs__fin { display: none; }
+  .bb-departs__inclus { margin: 10px 0 12px; font-size: 11.5px; }
+  .bb-departs__go { min-height: 48px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-noel] .title-point, .bb-departs__statut .bb-flap.is-appel { animation: none; }
+}
+
+/* Téléphone : le tableau passe juste sous le titre — il est vu sans faire
+   défiler (brief) et il dit tout de suite où mène le trajet : Minimes. */
+@media (max-width: 700px) {
+  .hero-copy:has(.bb-departs) { display: flex; flex-direction: column; }
+  .hero-copy:has(.bb-departs) > h1 { order: 1; }
+  .hero-copy > .bb-departs { order: 2; margin: 16px 0 4px; }
+  .hero-copy:has(.bb-departs) > .hero-description { order: 3; }
+  .hero-copy:has(.bb-departs) > .hero-actions { order: 4; }
+  .hero-copy:has(.bb-departs) > .hero-note { order: 5; }
+}

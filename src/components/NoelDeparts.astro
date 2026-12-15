@@ -1,0 +1,65 @@
+---
+/* Le tableau des départs de Noël. Ce site parle de trajet — « ta fiche de
+   départ », « ton point de rendez-vous », Blagnac ↗ Minimes — et Blagnac est
+   la ville de l'aéroport : l'offre s'affiche comme au hall, en palettes qui
+   tournent. Le numéro de vol est le prix ; le statut suit le calendrier
+   (à l'heure, puis embarquement la veille, dernier appel le 31). Sans
+   script ou en mouvement réduit, le tableau est déjà écrit, rien ne tourne. */
+import { noelActif, lienNoel, OFFRES_NOEL, BOUTON_NOEL, INCLUS } from '../data/noel.mjs';
+const actif = noelActif();
+const euros = (n) => `${n} €`;
+---
+{actif && (
+  <section class="bb-departs bb-noel" data-prompt-clear aria-labelledby="bb-departs-titre">
+    <header class="bb-departs__tete">
+      <h2 id="bb-departs-titre" class="bb-departs__titre"><span aria-hidden="true">✈</span> Départs de Noël</h2>
+      <p class="bb-departs__chrono" data-noel-chrono>
+        <span class="bb-departs__fin">Fin dans</span>
+        <b data-u="j">--</b><small>j</small><b data-u="h">--</b><i>:</i><b data-u="m">--</b><i>:</i><b data-u="s">--</b>
+      </p>
+    </header>
+    <div class="bb-departs__cols" aria-hidden="true"><span>Vol</span><span>Destination</span><span>Durée</span><span>Prix</span><span>Statut</span></div>
+    <ul class="bb-departs__lignes">
+      {OFFRES_NOEL.map((o) => (
+        <li class="bb-departs__ligne">
+          <span class="sr-only">Vol de Noël vers Toulouse Minimes : {o.lu}, {INCLUS.toLowerCase()}.</span>
+          <span class="bb-departs__vol" aria-hidden="true"><span class="bb-flap" data-flap={o.vol}>{o.vol}</span></span>
+          <span class="bb-departs__dest" aria-hidden="true"><span class="bb-flap" data-flap="MINIMES">MINIMES</span></span>
+          <span class="bb-departs__duree" aria-hidden="true"><span class="bb-flap" data-flap={o.duree}>{o.duree}</span></span>
+          <span class="bb-departs__prix" aria-hidden="true"><span class="bb-flap bb-flap--or" data-flap={euros(o.prix)}>{euros(o.prix)}</span><s>{euros(o.avant)}</s></span>
+          <span class="bb-departs__statut" aria-hidden="true"><span class="bb-flap" data-noel-statut data-flap="À L’HEURE">À L’HEURE</span></span>
+        </li>
+      ))}
+    </ul>
+    <p class="bb-departs__inclus">{INCLUS} · valable dans les 5 salles Boxing Center · ou en 3x par carte : <span data-noel-3x="149">49,68 € puis 2 × 49,66 €</span></p>
+    <a class="button button-mint bb-departs__go" href={lienNoel('encart', 'accueil')} target="_blank" rel="noopener noreferrer"><span>{BOUTON_NOEL}</span><span aria-hidden="true">→</span></a>
+  </section>
+)}
+
+<script>
+  /* Les palettes tournent une fois, quand le tableau entre à l'écran : chaque
+     case passe des lettres au hasard puis se pose sur son vrai texte, de gauche
+     à droite, comme un panneau Solari. */
+  const tableau = document.querySelector('.bb-departs');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (tableau && !calme && 'IntersectionObserver' in window) {
+    const SIGNES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const tourner = () => {
+      tableau.querySelectorAll<HTMLElement>('.bb-flap').forEach((case_, rang) => {
+        const final = case_.dataset.flap || case_.textContent || '';
+        let tour = 0;
+        const tours = 6 + rang * 2;
+        const pas = setInterval(() => {
+          tour++;
+          if (tour >= tours) { clearInterval(pas); case_.textContent = final; case_.classList.remove('is-tourne'); return; }
+          case_.classList.add('is-tourne');
+          case_.textContent = final.replace(/[^\s·€’]/g, () => SIGNES[(Math.random() * SIGNES.length) | 0]);
+        }, 55);
+      });
+    };
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); tourner(); }
+    }, { threshold: 0.4 });
+    io.observe(tableau);
+  }
+</script>
