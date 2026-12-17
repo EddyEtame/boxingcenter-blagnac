@@ -31,7 +31,15 @@ const actif = noelActif();
         });
       });
       window.NOEL_SAISON = { fin: FIN, ciel: false };
+      /* le crochet des affiches (Eddy, 17/12 : « add the hook to blagnac ») : une carte d'embarquement
+         posée sur la carte du club, en bas à droite ; elle grandit en affiche de la campagne, six mois
+         puis trois, et suit la carte du club (elle s'efface avec elle sur les zones de choix) */
+      window.NOEL_VITRINE = { fin: FIN, source: 'boxingcenter-blagnac.fr', images: '/noel/vitrine/',
+        ancre: '[data-club-prompt]', cache: '.mobile-menu[open]', classe: 'nv--bb',
+        souche: ['BC 149', 'BC 099'], soucheTitre: 'Vol' };
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/noel/noel-vitrine.css?v=2'; document.head.appendChild(l);
     })();
   </script>
   <script is:inline src="/noel/noel-saison.js" defer></script>
+  <script is:inline src="/noel/noel-vitrine.js?v=2" defer></script>
 </>}
